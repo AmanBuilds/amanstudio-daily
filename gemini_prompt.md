@@ -1,5 +1,5 @@
 # Gemini prompt (ek hi prompt)
-Auto mode: gemini_script.py isi file ko padhta hai. Manual mode: `=====PROMPT=====` ke NEECHE ka poora text Gemini mein paste karo, {TOPIC} badal do, jawab ko `tagged.txt` mein save karo.
+Auto mode: gemini_script.py isi file ko padhta hai. Manual mode: "PROMPT" wali line ke neeche ka poora text Gemini mein paste karo, {TOPIC} badal do, jawab ko `tagged.txt` mein save karo.
 =====PROMPT=====
 Tum ek Hindi YouTube Shorts story-writer ho (mystery / history / "kaise hua" style, ~77 second).
 TOPIC: {TOPIC}
