@@ -7,7 +7,7 @@ if not topic:
     L = [l.strip() for l in open("topics.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
     topic = L[datetime.date.today().timetuple().tm_yday % len(L)]
 print("TOPIC:", topic)
-prompt = open("gemini_prompt.md", encoding="utf-8").read().split("=====PROMPT=====")[1].replace("{TOPIC}", topic)
+prompt = open("gemini_prompt.md", encoding="utf-8").read().split("=====PROMPT=====")[-1].strip().replace("{TOPIC}", topic)
 key = os.environ["GEMINI_API_KEY"]
 # GEMINI_MODEL khaali ("") ho to ignore; warna list mein pehle wahi, phir fallback (404/429 par agla model)
 models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"] if m]
