@@ -1,0 +1,80 @@
+name: amanstudio-daily
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic (khaali = topics.txt se)"
+        required: false
+        default: ""
+      manual_script:
+        description: "true = repo mein jo tagged.txt hai wahi use karo (Gemini skip)"
+        type: boolean
+        default: false
+      manual_voice:
+        description: "true = repo mein jo voice.mp3 hai wahi use karo (edge-tts skip)"
+        type: boolean
+        default: false
+  # schedule:            # roz apne aap chalane ke liye '#' hatao (UTC time)
+  #   - cron: "30 1 * * *"
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      EGL_PLATFORM: surfaceless
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 fonts-freefont-ttf
+          pip install numpy scipy opencv-python-headless pillow edge-tts
+      - name: Script (Gemini)
+        if: ${{ !inputs.manual_script }}
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: python gemini_script.py "$TOPIC"
+      - name: Director pass 1 + voice
+        run: |
+          python auto_director.py tagged.txt --script script.txt --director director.json --caption caption.txt
+          if [ "${{ inputs.manual_voice }}" != "true" ]; then python tts_edge.py script.txt voice.mp3; fi
+          cp script.txt director.json voice.mp3 engine/
+      - name: Timeline (dummy start) + director pass 2 (crossfades)
+        working-directory: engine
+        run: |
+          timeout 25 python build_video.py --script script.txt --director director.json --audio voice.mp3 --format shorts --shots_module shots_all.py --out v.mp4 || true
+          test -f build_tmp/timeline.json
+          rm -f build_tmp/seg_*
+          cd .. && python auto_director.py tagged.txt --script engine/script.txt --director engine/director.json --caption caption.txt --timeline engine/build_tmp/timeline.json
+      - name: Render (resumable loop)
+        working-directory: engine
+        run: |
+          for i in $(seq 1 40); do
+            timeout 1500 python build_video.py --script script.txt --director director.json --audio voice.mp3 --format shorts --shots_module shots_all.py --out v.mp4 --max_segments 6 || true
+            test -f v.mp4 && break
+          done
+          test -f v.mp4
+      - name: Captions + compress
+        working-directory: engine
+        run: ./post_daily.sh v.mp4 final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            engine/final.mp4
+            caption.txt
+      - name: Telegram
+        run: |
+          curl -s -F chat_id="$TG_CHAT" -F video=@engine/final.mp4 -F supports_streaming=true -F caption="$(cat caption.txt)" "https://api.telegram.org/bot$TG_TOKEN/sendVideo"
+      - name: Telegram on failure
+        if: failure()
+        run: |
+          curl -s -d chat_id="$TG_CHAT" --data-urlencode text="Render fail hua - $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "https://api.telegram.org/bot$TG_TOKEN/sendMessage"

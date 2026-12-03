@@ -1,0 +1,337 @@
+{
+ "mood": "mystery",
+ "ambience": [
+  "room",
+  "wind"
+ ],
+ "shots": [
+  {
+   "shot": "fort",
+   "beat": 0,
+   "params": {
+    "v": "crane"
+   }
+  },
+  {
+   "shot": "fort",
+   "beat": 1,
+   "params": {
+    "v": "wall",
+    "ghost": [
+     "fort",
+     {
+      "v": "crane"
+     },
+     1.82,
+     1.82
+    ]
+   }
+  },
+  {
+   "shot": "fort",
+   "beat": 2,
+   "params": {
+    "v": "dig",
+    "ghost": [
+     "fort",
+     {
+      "v": "wall"
+     },
+     4.34,
+     4.34
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 3,
+   "params": {
+    "v": "orbit",
+    "ghost": [
+     "fort",
+     {
+      "v": "dig"
+     },
+     2.629999999999999,
+     2.629999999999999
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 4,
+   "params": {
+    "v": "bands",
+    "ghost": [
+     "stone",
+     {
+      "v": "orbit"
+     },
+     2.0500000000000007,
+     2.0500000000000007
+    ]
+   }
+  },
+  {
+   "shot": "savants",
+   "beat": 5,
+   "params": {
+    "ghost": [
+     "stone",
+     {
+      "v": "bands"
+     },
+     6.050000000000001,
+     6.050000000000001
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 6,
+   "params": {
+    "v": "link",
+    "ghost": [
+     "savants",
+     {},
+     4.34,
+     4.34
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 7,
+   "params": {
+    "v": "dark",
+    "ghost": [
+     "stone",
+     {
+      "v": "link"
+     },
+     2.5599999999999987,
+     2.5599999999999987
+    ]
+   }
+  },
+  {
+   "shot": "port",
+   "beat": 8,
+   "params": {
+    "v": "surrender",
+    "ghost": [
+     "stone",
+     {
+      "v": "dark"
+     },
+     3.6700000000000017,
+     3.6700000000000017
+    ]
+   }
+  },
+  {
+   "shot": "port",
+   "beat": 9,
+   "params": {
+    "v": "load",
+    "ghost": [
+     "port",
+     {
+      "v": "surrender"
+     },
+     1.3299999999999983,
+     1.3299999999999983
+    ]
+   }
+  },
+  {
+   "shot": "museum",
+   "beat": 9,
+   "params": {
+    "ghost": [
+     "port",
+     {
+      "v": "load"
+     },
+     1.1999999999999993,
+     1.1999999999999993
+    ]
+   }
+  },
+  {
+   "shot": "museum",
+   "beat": 10,
+   "params": {
+    "v": "race",
+    "ghost": [
+     "museum",
+     {},
+     4.800000000000001,
+     4.800000000000001
+    ]
+   }
+  },
+  {
+   "shot": "cartouche",
+   "beat": 11,
+   "params": {
+    "who": "young",
+    "ghost": [
+     "museum",
+     {
+      "v": "race"
+     },
+     2.6499999999999986,
+     2.6499999999999986
+    ]
+   }
+  },
+  {
+   "shot": "savants",
+   "beat": 12,
+   "params": {
+    "who": "champollion",
+    "ghost": [
+     "cartouche",
+     {
+      "who": "young"
+     },
+     4.660000000000004,
+     4.660000000000004
+    ]
+   }
+  },
+  {
+   "shot": "savants",
+   "beat": 13,
+   "params": {
+    "who": "coptic",
+    "ghost": [
+     "savants",
+     {
+      "who": "champollion"
+     },
+     3.309999999999995,
+     3.309999999999995
+    ]
+   }
+  },
+  {
+   "shot": "cartouche",
+   "beat": 14,
+   "params": {
+    "v": "two",
+    "ghost": [
+     "savants",
+     {
+      "who": "coptic"
+     },
+     4.430000000000007,
+     4.430000000000007
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 15,
+   "params": {
+    "v": "sound",
+    "ghost": [
+     "cartouche",
+     {
+      "v": "two"
+     },
+     3.219999999999999,
+     3.219999999999999
+    ]
+   }
+  },
+  {
+   "shot": "office",
+   "beat": 16,
+   "params": {
+    "v": "calendar",
+    "ghost": [
+     "stone",
+     {
+      "v": "sound"
+     },
+     5.169999999999995,
+     5.169999999999995
+    ]
+   }
+  },
+  {
+   "shot": "street",
+   "beat": 17,
+   "params": {
+    "v": "run",
+    "ghost": [
+     "office",
+     {
+      "v": "calendar"
+     },
+     2.270000000000003,
+     2.270000000000003
+    ]
+   }
+  },
+  {
+   "shot": "office",
+   "beat": 17,
+   "params": {
+    "v": "burst",
+    "ghost": [
+     "street",
+     {
+      "v": "run"
+     },
+     1.2000000000000028,
+     1.2000000000000028
+    ]
+   }
+  },
+  {
+   "shot": "office",
+   "beat": 18,
+   "params": {
+    "v": "faint",
+    "ghost": [
+     "office",
+     {
+      "v": "burst"
+     },
+     2.450000000000003,
+     2.450000000000003
+    ]
+   }
+  },
+  {
+   "shot": "academie",
+   "beat": 19,
+   "params": {
+    "ghost": [
+     "office",
+     {
+      "v": "faint"
+     },
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "shot": "stone",
+   "beat": 20,
+   "params": {
+    "v": "finale",
+    "ghost": [
+     "academie",
+     {},
+     3.6799999999999926,
+     3.6799999999999926
+    ]
+   }
+  }
+ ]
+}

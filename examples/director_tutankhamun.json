@@ -1,0 +1,465 @@
+{
+ "mood": "mystery",
+ "ambience": [
+  "room",
+  "wind"
+ ],
+ "shots": [
+  {
+   "shot": "valley",
+   "beat": 0,
+   "params": {
+    "time": "dusk"
+   },
+   "sfx": [
+    [
+     "wind",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "door",
+   "beat": 1,
+   "params": {
+    "ghost": [
+     "valley",
+     {
+      "time": "dusk"
+     },
+     2.75,
+     2.75
+    ]
+   },
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "door",
+   "beat": 2,
+   "params": {
+    "peek": true,
+    "ghost": [
+     "door",
+     {},
+     4.64,
+     4.64
+    ]
+   },
+   "sfx": [
+    [
+     "riser",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 3,
+   "params": {
+    "v": "gold",
+    "dir": 1,
+    "ghost": [
+     "door",
+     {
+      "peek": true
+     },
+     1.9300000000000006,
+     1.9300000000000006
+    ]
+   },
+   "sfx": [
+    [
+     "boom",
+     0.3
+    ],
+    [
+     "ping",
+     0.6
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 4,
+   "params": {
+    "v": "wall",
+    "ghost": [
+     "chamber",
+     {
+      "v": "gold",
+      "dir": 1
+     },
+     2.629999999999999,
+     2.629999999999999
+    ]
+   },
+   "sfx": [
+    [
+     "whoosh",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "camp",
+   "beat": 5,
+   "params": {
+    "ghost": [
+     "chamber",
+     {
+      "v": "wall"
+     },
+     2.8100000000000005,
+     2.8100000000000005
+    ]
+   },
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "dig",
+   "beat": 6,
+   "params": {
+    "ghost": [
+     "camp",
+     {},
+     1.8499999999999996,
+     1.8499999999999996
+    ]
+   },
+   "sfx": [
+    [
+     "ping",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shot": "stairs",
+   "beat": 7,
+   "params": {
+    "ghost": [
+     "dig",
+     {},
+     3.1099999999999994,
+     3.1099999999999994
+    ]
+   },
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 8,
+   "params": {
+    "v": "gold",
+    "dir": -1,
+    "ghost": [
+     "stairs",
+     {},
+     4.66,
+     4.66
+    ]
+   },
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 9,
+   "params": {
+    "v": "mask",
+    "ghost": [
+     "chamber",
+     {
+      "v": "gold",
+      "dir": -1
+     },
+     4.07,
+     4.07
+    ]
+   },
+   "sfx": [
+    [
+     "heartbeat",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 10,
+   "params": {
+    "v": "treasure",
+    "ghost": [
+     "chamber",
+     {
+      "v": "mask"
+     },
+     3.379999999999999,
+     3.379999999999999
+    ]
+   },
+   "sfx": [
+    [
+     "ticks",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "press",
+   "beat": 11,
+   "params": {
+    "ghost": [
+     "chamber",
+     {
+      "v": "treasure"
+     },
+     2.8299999999999983,
+     2.8299999999999983
+    ]
+   },
+   "sfx": [
+    [
+     "scribble",
+     0.3
+    ],
+    [
+     "heartbeat",
+     2.4
+    ]
+   ]
+  },
+  {
+   "shot": "hotel",
+   "beat": 13,
+   "params": {
+    "ghost": [
+     "press",
+     {},
+     6.220000000000006,
+     6.220000000000006
+    ]
+   },
+   "sfx": [
+    [
+     "thud",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "hotel",
+   "beat": 14,
+   "params": {
+    "close": true,
+    "ghost": [
+     "hotel",
+     {},
+     3.1299999999999955,
+     3.1299999999999955
+    ]
+   },
+   "sfx": [
+    [
+     "alarm",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shot": "street",
+   "beat": 15,
+   "params": {
+    "ghost": [
+     "hotel",
+     {
+      "close": true
+     },
+     5.670000000000002,
+     5.670000000000002
+    ]
+   },
+   "sfx": [
+    [
+     "crowd",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "study",
+   "beat": 16,
+   "params": {
+    "who": "doyle",
+    "ghost": [
+     "street",
+     {},
+     2.8999999999999986,
+     2.8999999999999986
+    ]
+   },
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shot": "lab",
+   "beat": 17,
+   "params": {
+    "ghost": [
+     "study",
+     {
+      "who": "doyle"
+     },
+     4.020000000000003,
+     4.020000000000003
+    ]
+   },
+   "sfx": [
+    [
+     "ping",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "valley",
+   "beat": 18,
+   "params": {
+    "time": "day",
+    "walkers": false,
+    "ghost": [
+     "lab",
+     {},
+     2.1999999999999957,
+     2.1999999999999957
+    ]
+   },
+   "min_len": 0.8
+  },
+  {
+   "shot": "dig",
+   "beat": 18,
+   "params": {
+    "ghost": [
+     "valley",
+     {
+      "time": "day",
+      "walkers": false
+     },
+     0.8000000000000043,
+     0.8000000000000043
+    ]
+   },
+   "min_len": 0.8
+  },
+  {
+   "shot": "valley",
+   "beat": 18,
+   "params": {
+    "time": "night",
+    "ghost": [
+     "dig",
+     {},
+     0.7999999999999972,
+     0.7999999999999972
+    ]
+   },
+   "min_len": 0.8,
+   "sfx": [
+    [
+     "boom",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shot": "study",
+   "beat": 19,
+   "params": {
+    "who": "oldcarter",
+    "ghost": [
+     "valley",
+     {
+      "time": "night"
+     },
+     3.460000000000001,
+     3.460000000000001
+    ]
+   },
+   "sfx": [
+    [
+     "scribble",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "chamber",
+   "beat": 21,
+   "params": {
+    "v": "gold",
+    "dir": 1,
+    "ghost": [
+     "study",
+     {
+      "who": "oldcarter"
+     },
+     4.609999999999999,
+     4.609999999999999
+    ]
+   },
+   "sfx": [
+    [
+     "heartbeat",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shot": "valley",
+   "beat": 22,
+   "params": {
+    "time": "night",
+    "walkers": false,
+    "ghost": [
+     "chamber",
+     {
+      "v": "gold",
+      "dir": 1
+     },
+     1.2000000000000028,
+     1.2000000000000028
+    ]
+   },
+   "sfx": [
+    [
+     "riser",
+     0.2
+    ]
+   ]
+  }
+ ]
+}
