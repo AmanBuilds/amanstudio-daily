@@ -39,9 +39,7 @@ jobs:
           pip install numpy scipy opencv-python-headless pillow edge-tts
       - name: Script (Gemini)
         if: ${{ !inputs.manual_script }}
-        env:
-          TOPIC: ${{ inputs.topic }}
-        run: python gemini_script.py "$TOPIC"
+        run: python gemini_script.py "${{ inputs.topic }}"
       - name: Director pass 1 + voice
         run: |
           python auto_director.py tagged.txt --script script.txt --director director.json --caption caption.txt
@@ -64,7 +62,7 @@ jobs:
           test -f v.mp4
       - name: Captions + compress
         working-directory: engine
-        run: ./post_daily.sh v.mp4 final.mp4
+        run: bash post_daily.sh v.mp4 final.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: video
