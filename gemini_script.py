@@ -10,7 +10,7 @@ print("TOPIC:", topic)
 prompt = open("gemini_prompt.md", encoding="utf-8").read().split("=====PROMPT=====")[1].replace("{TOPIC}", topic)
 key = os.environ["GEMINI_API_KEY"]
 # GEMINI_MODEL khaali ("") ho to ignore; warna list mein pehle wahi, phir fallback (404/429 par agla model)
-models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"] if m]
+models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), "gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"] if m]
 def call(model, search):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
     body = {"contents": [{"parts": [{"text": prompt}]}]}
@@ -18,16 +18,17 @@ def call(model, search):
     req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=180))
     return "".join(p.get("text", "") for p in r["candidates"][0]["content"].get("parts", []))
-text = ""
+text, used_search = "", False
 for model in models:
     for search in (True, False):
-        try: text = call(model, search); print("model used:", model, "search:", search); break
+        try: text = call(model, search); used_search = search; print("model used:", model, "search:", search); break
         except urllib.error.HTTPError as e:
-            print("gemini error", model, e.code, e.read()[:300])
-            if e.code in (404, 429): break          # is model ko chhodo, agla try karo
-            time.sleep(5)
+            print("gemini error", model, "search" if search else "no-search", e.code, e.read()[:700])
+            if e.code == 404: break                 # model hi nahi hai -> agla model
+            time.sleep(3)                           # 429 par pehle bina-search wali try, phir agla model
         except Exception as e: print("gemini error", model, e); time.sleep(5)
     if text: break
+if text and not used_search: text += "\n#source: (Google search nahi chala - facts khud verify karo)"
 keep = [l.strip() for l in text.splitlines() if l.strip().startswith(("#", "["))]
 if sum(l.startswith("[") for l in keep) < 8:
     open("gemini_raw.txt", "w", encoding="utf-8").write(text); sys.exit("Gemini output unusable, see gemini_raw.txt")
