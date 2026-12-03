@@ -29,8 +29,15 @@ for model in models:
         except Exception as e: print("gemini error", model, e); time.sleep(5)
     if text: break
 if text and not used_search: text += "\n#source: (Google search nahi chala - facts khud verify karo)"
-keep = [l.strip() for l in text.splitlines() if l.strip().startswith(("#", "["))]
+import re
+TAGRE = re.compile(r"\[\s*([a-zA-Z_]+)\s*(?::\s*([a-zA-Z_]+))?\s*\]\s*(.+)$")
+keep = []
+for l in text.splitlines():
+    l = re.sub(r"[*`]", "", l).strip(); l = re.sub(r"^(?:[-•]|\d+[.)])\s+", "", l)   # markdown/bullet/number hatao
+    m = TAGRE.search(l)
+    if l.startswith("#"): keep.append(l.lstrip("# ").join(["#", ""]) if not re.match(r"#\s*\w+\s*:", l) else "#" + l.lstrip("# "))
+    elif m and m.start() < 6: keep.append(f"[{m.group(1).lower()}{':' + m.group(2).lower() if m.group(2) else ''}] {m.group(3)}")
 if sum(l.startswith("[") for l in keep) < 8:
-    open("gemini_raw.txt", "w", encoding="utf-8").write(text); sys.exit("Gemini output unusable, see gemini_raw.txt")
+    open("gemini_raw.txt", "w", encoding="utf-8").write(text); print("--- RAW (pehle 1500 akshar) ---\n" + text[:1500]); sys.exit("Gemini output unusable, upar RAW dekho")
 open("tagged.txt", "w", encoding="utf-8").write("\n".join(keep) + "\n"); open("topic.txt", "w", encoding="utf-8").write(topic)
 print("tagged.txt written")
